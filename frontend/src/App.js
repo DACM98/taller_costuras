@@ -198,14 +198,14 @@ function App() {
             Expertos en confección personalizada, ajustes y reparaciones de alta calidad. 
             Transformamos tus prendas con maestría artesanal.
           </p>
-          <Dialog open={isOrderDialogOpen} onOpenChange={setIsOrderDialogOpen}>
-            <DialogTrigger asChild>
-              <Button size="lg" className="bg-amber-600 hover:bg-amber-700 text-white px-8 py-4 rounded-full">
-                <ShoppingBag className="mr-2 h-5 w-5" />
-                Solicitar Servicio
-              </Button>
-            </DialogTrigger>
-          </Dialog>
+          <Button 
+            size="lg" 
+            className="bg-amber-600 hover:bg-amber-700 text-white px-8 py-4 rounded-full"
+            onClick={() => setIsOrderDialogOpen(true)}
+          >
+            <ShoppingBag className="mr-2 h-5 w-5" />
+            Solicitar Servicio
+          </Button>
         </div>
       </section>
 
