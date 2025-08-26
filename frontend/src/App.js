@@ -142,7 +142,7 @@ function App() {
     switch (category) {
       case 'alterations': return <Scissors className="h-5 w-5" />;
       case 'custom_tailoring': return <Shirt className="h-5 w-5" />;
-      case 'repairs': return <Needle className="h-5 w-5" />;
+      case 'repairs': return <Settings className="h-5 w-5" />;
       case 'embroidery': return <Palette className="h-5 w-5" />;
       case 'formal_wear': return <Crown className="h-5 w-5" />;
       default: return <Scissors className="h-5 w-5" />;
