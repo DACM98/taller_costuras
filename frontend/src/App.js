@@ -11,7 +11,7 @@ import { Label } from './components/ui/label';
 import { Textarea } from './components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './components/ui/select';
 import { Separator } from './components/ui/separator';
-import { Scissors, Palette, Crown, Shirt, Needle, ShoppingBag, User, BarChart3, Package, Calendar, Star, Phone, Mail, Clock, CheckCircle, AlertCircle } from 'lucide-react';
+import { Scissors, Palette, Crown, Shirt, ShoppingBag, User, BarChart3, Package, Calendar, Star, Phone, Mail, Clock, CheckCircle, AlertCircle, Settings } from 'lucide-react';
 import { useToast } from './hooks/use-toast';
 import { Toaster } from './components/ui/sonner';
 import { toast } from 'sonner';
