@@ -321,80 +321,82 @@ function App() {
       </section>
 
       {/* Order Dialog */}
-      <DialogContent className="sm:max-w-[500px]">
-        <DialogHeader>
-          <DialogTitle>Solicitar Servicio</DialogTitle>
-          <DialogDescription>
-            Completa los datos para solicitar tu servicio de costura
-          </DialogDescription>
-        </DialogHeader>
-        <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
+      <Dialog open={isOrderDialogOpen} onOpenChange={setIsOrderDialogOpen}>
+        <DialogContent className="sm:max-w-[500px]">
+          <DialogHeader>
+            <DialogTitle>Solicitar Servicio</DialogTitle>
+            <DialogDescription>
+              Completa los datos para solicitar tu servicio de costura
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <Label htmlFor="client_name">Nombre completo</Label>
+                <Input
+                  id="client_name"
+                  value={orderForm.client_name}
+                  onChange={(e) => setOrderForm(prev => ({ ...prev, client_name: e.target.value }))}
+                  placeholder="Tu nombre"
+                />
+              </div>
+              <div>
+                <Label htmlFor="client_phone">Teléfono</Label>
+                <Input
+                  id="client_phone"
+                  value={orderForm.client_phone}
+                  onChange={(e) => setOrderForm(prev => ({ ...prev, client_phone: e.target.value }))}
+                  placeholder="Tu teléfono"
+                />
+              </div>
+            </div>
+            
             <div>
-              <Label htmlFor="client_name">Nombre completo</Label>
+              <Label htmlFor="services">Servicios</Label>
+              <Select
+                value={orderForm.services[0] || ''}
+                onValueChange={(value) => setOrderForm(prev => ({ ...prev, services: [value] }))}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Selecciona un servicio" />
+                </SelectTrigger>
+                <SelectContent>
+                  {services.map((service) => (
+                    <SelectItem key={service.id} value={service.id}>
+                      {service.name} - ${service.base_price}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div>
+              <Label htmlFor="delivery_date">Fecha de entrega preferida</Label>
               <Input
-                id="client_name"
-                value={orderForm.client_name}
-                onChange={(e) => setOrderForm(prev => ({ ...prev, client_name: e.target.value }))}
-                placeholder="Tu nombre"
+                id="delivery_date"
+                type="date"
+                value={orderForm.delivery_date}
+                onChange={(e) => setOrderForm(prev => ({ ...prev, delivery_date: e.target.value }))}
               />
             </div>
+
             <div>
-              <Label htmlFor="client_phone">Teléfono</Label>
-              <Input
-                id="client_phone"
-                value={orderForm.client_phone}
-                onChange={(e) => setOrderForm(prev => ({ ...prev, client_phone: e.target.value }))}
-                placeholder="Tu teléfono"
+              <Label htmlFor="notes">Notas adicionales</Label>
+              <Textarea
+                id="notes"
+                value={orderForm.notes}
+                onChange={(e) => setOrderForm(prev => ({ ...prev, notes: e.target.value }))}
+                placeholder="Describe detalles específicos de tu solicitud"
+                rows={3}
               />
             </div>
-          </div>
-          
-          <div>
-            <Label htmlFor="services">Servicios</Label>
-            <Select
-              value={orderForm.services[0] || ''}
-              onValueChange={(value) => setOrderForm(prev => ({ ...prev, services: [value] }))}
-            >
-              <SelectTrigger>
-                <SelectValue placeholder="Selecciona un servicio" />
-              </SelectTrigger>
-              <SelectContent>
-                {services.map((service) => (
-                  <SelectItem key={service.id} value={service.id}>
-                    {service.name} - ${service.base_price}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
 
-          <div>
-            <Label htmlFor="delivery_date">Fecha de entrega preferida</Label>
-            <Input
-              id="delivery_date"
-              type="date"
-              value={orderForm.delivery_date}
-              onChange={(e) => setOrderForm(prev => ({ ...prev, delivery_date: e.target.value }))}
-            />
+            <Button onClick={handleCreateOrder} className="w-full">
+              Enviar Solicitud
+            </Button>
           </div>
-
-          <div>
-            <Label htmlFor="notes">Notas adicionales</Label>
-            <Textarea
-              id="notes"
-              value={orderForm.notes}
-              onChange={(e) => setOrderForm(prev => ({ ...prev, notes: e.target.value }))}
-              placeholder="Describe detalles específicos de tu solicitud"
-              rows={3}
-            />
-          </div>
-
-          <Button onClick={handleCreateOrder} className="w-full">
-            Enviar Solicitud
-          </Button>
-        </div>
-      </DialogContent>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 
